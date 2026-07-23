@@ -49,6 +49,8 @@ jobs:
           tags: |
             # Branch pushes -> tag with the branch name (e.g. develop)
             type=ref,event=branch
+            # Git tag pushes -> tag with the git tag name (e.g. ara4n-fixes)
+            type=ref,event=tag
             # Git tags / releases -> semver tags (e.g. 2.1.1, 2.1, 2)
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
