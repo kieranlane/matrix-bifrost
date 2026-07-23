@@ -1,0 +1,1 @@
+Fix XMPP users being unable to rejoin a room they had left in the same session.
