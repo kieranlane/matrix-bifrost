@@ -227,13 +227,13 @@ export class BifrostTestEnv {
     // just failing a request.
     await this.containers?.synapse.stop();
     await this.bridge?.killBridge();
-    await Promise.allSettled([
-      this.dbName && this.containers
-        ? dropDatabase(this.containers.postgres, this.dbName)
-        : Promise.resolve(),
-      this.containers?.prosody.stop(),
-      this.containers?.postgres.stop(),
-    ]);
+    // Drop the database before stopping Postgres: stopping it mid-drop kills the
+    // drop's connection, which pg raises as an uncaught "Connection terminated
+    // unexpectedly" that fails the whole run.
+    if (this.dbName && this.containers) {
+      await dropDatabase(this.containers.postgres, this.dbName).catch(() => undefined);
+    }
+    await Promise.allSettled([this.containers?.prosody.stop(), this.containers?.postgres.stop()]);
     await this.containers?.network.stop();
     if (this.tmpDir) {
       fs.rmSync(this.tmpDir, { recursive: true, force: true });
