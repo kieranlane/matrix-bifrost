@@ -6,7 +6,9 @@ const DefaultOpts = {
 } satisfies Partial<BifrostTestEnvOpts>;
 
 // One Synapse+Prosody+Postgres+Bifrost stack is booted per spec file and shared
-// across all `test()`s in that file. Override `testEnvOpts` per-file via `.override(...)`
+// across all `test()`s in that file. Each spec file requests `testEnv` in a
+// `test.beforeAll`, so the boot counts against hookTimeout rather than the first
+// test's testTimeout. Override `testEnvOpts` per-file via `.override(...)`
 // for scenarios that need different bridge config (e.g. gateway/portals).
 export const test = baseTest
   .extend("testEnvOpts", { scope: "file" }, () => ({}) as BifrostTestEnvOpts)

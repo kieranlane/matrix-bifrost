@@ -28,6 +28,12 @@ const test = baseTest.override("testEnvOpts", {
 } as BifrostTestEnvOpts);
 
 describe("XMPP gateway participation", () => {
+  // Boot this file's stack (see util/fixtures.ts) under hookTimeout, rather than
+  // inside the first test's much shorter testTimeout.
+  test.beforeAll(async ({ testEnv }) => {
+    void testEnv;
+  });
+
   test("bridges bidirectional messages between a Matrix user and an XMPP user", async ({
     testEnv,
     alice,
