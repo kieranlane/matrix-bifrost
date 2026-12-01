@@ -26,7 +26,6 @@ export class ProfileSync {
     senderIdToLookup = senderIdToLookup ? senderIdToLookup : senderId;
     const { matrixUser, remoteUser } = await this.getOrCreateStoreUsers(protocol, senderId);
     const lastCheck = matrixUser.get<number>("last_check");
-    matrixUser.set("last_check", Date.now());
     if (
       !force &&
       lastCheck != null &&
@@ -34,6 +33,7 @@ export class ProfileSync {
     ) {
       return; // Don't need to check.
     }
+    matrixUser.set("last_check", Date.now());
     log.debug(
       `Checking for profile updates for ${matrixUser.getId()} since their last_check time expired ${lastCheck}`,
     );
