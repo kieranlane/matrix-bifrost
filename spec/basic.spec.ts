@@ -5,6 +5,12 @@ import { XMPP_COMPONENT_DOMAIN, XMPP_C2S_DOMAIN, XMPP_TEST_USER } from "./util/c
 import { ghostMxidForXmppUser } from "./util/bifrost-env";
 
 describe("Basic XMPP <-> Matrix message relay", () => {
+  // Boot this file's stack (see util/fixtures.ts) under hookTimeout, rather than
+  // inside the first test's much shorter testTimeout.
+  test.beforeAll(async ({ testEnv }) => {
+    void testEnv;
+  });
+
   test("relays a 1:1 XMPP message into a new Matrix DM room", async ({ testEnv, alice }) => {
     // The bridge identifies the ghost by the sender's bare JID (no resource) for
     // 1:1 IM routing - see MatrixRoomHandler's "Identified ghost user as ..." log.

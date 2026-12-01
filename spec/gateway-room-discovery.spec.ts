@@ -14,6 +14,12 @@ const test = baseTest.override("testEnvOpts", {
 } as BifrostTestEnvOpts);
 
 describe("XMPP gateway", () => {
+  // Boot this file's stack (see util/fixtures.ts) under hookTimeout, rather than
+  // inside the first test's much shorter testTimeout.
+  test.beforeAll(async ({ testEnv }) => {
+    void testEnv;
+  });
+
   test("lists public Matrix rooms via disco#items", async ({ testEnv, alice }) => {
     const alias = await createPublicRoom(testEnv, alice, "disco-items-room", "Disco Items Room");
 

@@ -22,6 +22,12 @@ const test = baseTest.override("testEnvOpts", {
 } as BifrostTestEnvOpts);
 
 describe("XMPP gateway history backfill", () => {
+  // Boot this file's stack (see util/fixtures.ts) under hookTimeout, rather than
+  // inside the first test's much shorter testTimeout.
+  test.beforeAll(async ({ testEnv }) => {
+    void testEnv;
+  });
+
   test("replays cached messages, in order, to an XMPP user rejoining a history-visible room", async ({
     testEnv,
     alice,

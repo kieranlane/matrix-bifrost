@@ -68,6 +68,12 @@ async function joinAsOwnerAndSetName(
 }
 
 describe("XMPP MUC portal rooms", () => {
+  // Boot this file's stack (see util/fixtures.ts) under hookTimeout, rather than
+  // inside the first test's much shorter testTimeout.
+  test.beforeAll(async ({ testEnv }) => {
+    void testEnv;
+  });
+
   test("names the Matrix portal room after the MUC's disco#info identity name", async ({
     testEnv,
     alice,
